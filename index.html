@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduShare | Campus Textbook & Study Resource Sharing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e40af;
+            --primary-light: #dbeafe;
+            --accent: #0ea5e9;
+            --accent-light: #e0f2fe;
+            --gold: #f59e0b;
+            --gold-light: #fef3c7;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --text-lighter: #94a3b8;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -6px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', 'PingFang SC', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            background-image: radial-gradient(circle at 15% 25%, rgba(14, 165, 233, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 85% 70%, rgba(26, 86, 219, 0.04) 0%, transparent 40%);
+        }
+
+        /* ============ ANIMATED BACKGROUND SHAPES ============ */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.07;
+            animation: floatShape 18s ease-in-out infinite;
+        }
+        .bg-shape.shape1 {
+            width: 500px;
+            height: 500px;
+            background: #1a56db;
+            top: 10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        .bg-shape.shape2 {
+            width: 400px;
+            height: 400px;
+            background: #0ea5e9;
+            bottom: 15%;
+            right: -5%;
+            animation-delay: -6s;
+            animation-duration: 20s;
+        }
+        .bg-shape.shape3 {
+            width: 350px;
+            height: 350px;
+            background: #f59e0b;
+            top: 55%;
+            left: 40%;
+            animation-delay: -12s;
+            animation-duration: 22s;
+            opacity: 0.05;
+        }
+        @keyframes floatShape {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(40px, -30px) scale(1.08);
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+            75% {
+                transform: translate(-30px, -15px) scale(1.04);
+            }
+        }
+
+        /* ============ NAVIGATION ============ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+            transition: all var(--transition);
+            padding: 0 2rem;
+        }
+        .navbar.scrolled {
+            border-bottom-color: rgba(0, 0, 0, 0.05);
+            box-shadow: var(--shadow-sm);
+            background: rgba(255, 255, 255, 0.96);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            transition: all var(--transition);
+        }
+        .nav-logo:hover {
+            transform: scale(1.02);
+        }
+        .nav-logo .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+        @keyframes logoPulse {
+            0%,
+            100% {
+                box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
+            }
+            50% {
+                box-shadow: 0 6px 24px rgba(26, 86, 219, 0.5);
+            }
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all var(--transition);
+            font-size: 0.95rem;
+            position: relative;
+            white-space: nowrap;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width var(--transition);
+            border-radius: 2px;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 20px;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+            background: transparent;
+        }
+        .nav-links a.cta-nav {
+            background: var(--primary);
+            color: #fff !important;
+            padding: 0.5rem 1.3rem;
+            border-radius: 24px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(26, 86, 219, 0.25);
+            transition: all var(--transition);
+        }
+        .nav-links a.cta-nav::after {
+            display: none;
+        }
+        .nav-links a.cta-nav:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 16px rgba(26, 86, 219, 0.4);
+            transform: translateY(-2px);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--text);
+            border-radius: 3px;
+            transition: all var(--transition);
+            transform-origin: center;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============ SECTIONS ============ */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+            margin-top: 0.6rem;
+            transition: width 0.5s ease;
+        }
+        .section:hover .section-title::after {
+            width: 80px;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        /* ============ HERO SECTION ============ */
+        #home {
+            padding-top: 8rem;
+            padding-bottom: 5rem;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            min-height: 90vh;
+            position: relative;
+            overflow: hidden;
+        }
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1400&h=900&fit=crop&auto=format') center/cover no-repeat;
+            opacity: 0.07;
+            z-index: 0;
+            animation: subtleZoom 20s ease-in-out infinite alternate;
+        }
+        @keyframes subtleZoom {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.03);
+            }
+        }
+        .hero-content {
+            flex: 1 1 450px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold-light);
+            color: #92400e;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.4rem 1rem;
+            border-radius: 24px;
+            margin-bottom: 1.2rem;
+            animation: fadeInUp 0.8s ease-out;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
+        }
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: dotBlink 1.5s ease-in-out infinite;
+        }
+        @keyframes dotBlink {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(1.6);
+            }
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            color: var(--text);
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.75rem 1.8rem;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition);
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(26, 86, 219, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 8px 24px rgba(26, 86, 219, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .hero-visual {
+            flex: 1 1 400px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-card-stack {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 380px;
+        }
+        .hero-floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 1.5rem;
+            transition: all var(--transition);
+            animation: floatCard 6s ease-in-out infinite;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .hero-floating-card:nth-child(1) {
+            top: 10px;
+            left: 10px;
+            width: 85%;
+            z-index: 3;
+            animation-delay: 0s;
+        }
+        .hero-floating-card:nth-child(2) {
+            top: 60px;
+            left: 40px;
+            width: 80%;
+            z-index: 2;
+            animation-delay: -2s;
+            opacity: 0.85;
+        }
+        .hero-floating-card:nth-child(3) {
+            top: 110px;
+            left: 70px;
+            width: 75%;
+            z-index: 1;
+            animation-delay: -4s;
+            opacity: 0.7;
+        }
+        @keyframes floatCard {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-12px) rotate(0.5deg);
+            }
+            50% {
+                transform: translateY(-4px) rotate(-0.3deg);
+            }
+            75% {
+                transform: translateY(-16px) rotate(0.2deg);
+            }
+        }
+        .hero-floating-card .card-icon-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .hero-floating-card .card-icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .hero-floating-card .card-icon-circle.blue {
+            background: #dbeafe;
+            color: #1a56db;
+        }
+        .hero-floating-card .card-icon-circle.green {
+            background: #d1fae5;
+            color: #059669;
+        }
+        .hero-floating-card .card-icon-circle.amber {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .hero-floating-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .hero-floating-card p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-lighter);
+            font-size: 0.8rem;
+            animation: bounceDown 2s ease-in-out infinite;
+            z-index: 2;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* ============ STATS BAR ============ */
+        .stats-bar {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem;
+            background: #fff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-top: -2rem;
+            position: relative;
+            z-index: 5;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            border: 1px solid var(--border);
+        }
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* ============ SERVICE SECTION ============ */
+        #service {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            margin: 2rem auto;
+            padding: 4rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        #service::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 200px;
+            height: 200px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.4;
+            z-index: 0;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .service-card {
+            background: var(--bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            transition: all var(--transition-bounce);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+            background: #fff;
+        }
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform var(--transition);
+            transform-origin: left;
+        }
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            transition: all var(--transition);
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .service-icon.blue {
+            background: #dbeafe;
+            color: #1a56db;
+        }
+        .service-icon.green {
+            background: #d1fae5;
+            color: #059669;
+        }
+        .service-icon.purple {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+        .service-icon.amber {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .service-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ============ STORY SECTION ============ */
+        #story {
+            position: relative;
+        }
+        .story-wrapper {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #fff;
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        .story-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 180px;
+            height: 180px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .story-text {
+            flex: 1 1 350px;
+            position: relative;
+            z-index: 2;
+        }
+        .story-text .quote-mark {
+            font-size: 5rem;
+            color: var(--primary-light);
+            line-height: 0.6;
+            font-family: Georgia, serif;
+            user-select: none;
+            pointer-events: none;
+        }
+        .story-text p {
+            font-size: 1.05rem;
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .story-text .highlight-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.3rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 1.5rem 0;
+            font-weight: 500;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+        .story-image-area {
+            flex: 1 1 350px;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1rem;
+        }
+        .story-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .story-img:hover {
+            transform: scale(1.04);
+            box-shadow: var(--shadow-xl);
+        }
+        .story-img.wide {
+            grid-column: span 2;
+            height: 200px;
+        }
+        .story-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            background: var(--primary-light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+        }
+
+        /* ============ PRICING SECTION ============ */
+        #pricing {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            margin: 2rem auto;
+            padding: 4rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+        .pricing-card {
+            background: var(--bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all var(--transition-bounce);
+            border: 2px solid transparent;
+            position: relative;
+        }
+        .pricing-card.featured {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.03);
+            z-index: 2;
+        }
+        .pricing-card.featured .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.3rem 1.2rem;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+        }
+        .pricing-card.featured:hover {
+            transform: scale(1.06);
+        }
+        .pricing-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+        .pricing-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .pricing-amount {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+        .pricing-amount small {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 1.2rem 0;
+            padding: 0;
+        }
+        .pricing-card ul li {
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pricing-card ul li i {
+            color: #10b981;
+            font-size: 0.85rem;
+        }
+
+        /* ============ FAQ SECTION ============ */
+        #faq {
+            position: relative;
+        }
+        .faq-container {
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+        .faq-item {
+            background: #fff;
+            border-radius: var(--radius);
+            margin-bottom: 0.8rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all var(--transition);
+        }
+        .faq-item:hover {
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+        .faq-question {
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            user-select: none;
+            transition: all var(--transition);
+            gap: 1rem;
+        }
+        .faq-question:hover {
+            color: var(--primary);
+        }
+        .faq-question i {
+            font-size: 1rem;
+            color: var(--text-light);
+            transition: transform var(--transition-bounce);
+            flex-shrink: 0;
+        }
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 1.5rem;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding: 0 1.5rem 1.2rem;
+        }
+        .faq-answer p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ============ CONTACT SECTION ============ */
+        #contact {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            margin: 2rem auto;
+            padding: 4rem 2.5rem;
+            position: relative;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        .contact-info .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: var(--radius);
+            transition: all var(--transition);
+            background: var(--bg);
+            border: 1px solid transparent;
+        }
+        .contact-info .info-item:hover {
+            background: var(--primary-light);
+            border-color: #bfdbfe;
+            transform: translateX(4px);
+        }
+        .contact-info .info-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            padding: 0.85rem 1.2rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all var(--transition);
+            background: var(--bg);
+            color: var(--text);
+            width: 100%;
+            resize: vertical;
+        }
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.08);
+            background: #fff;
+        }
+        .contact-form textarea {
+            min-height: 120px;
+        }
+        .scholar-recruit {
+            margin-top: 3rem;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: var(--radius-lg);
+            padding: 2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            border: 1px solid #fcd34d;
+        }
+        .scholar-recruit .scholar-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+        .scholar-recruit h3 {
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 0.3rem;
+        }
+        .scholar-recruit p {
+            color: #78350f;
+            font-size: 0.9rem;
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-lighter);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ BACK TO TOP ============ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 999;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .animate-on-scroll-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .animate-on-scroll-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .animate-on-scroll-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .animate-on-scroll-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 900px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .story-wrapper {
+                padding: 2rem;
+                flex-direction: column;
+            }
+            .story-image-area {
+                grid-template-columns: 1fr;
+            }
+            .story-img.wide {
+                grid-column: span 1;
+            }
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            .pricing-card.featured:hover {
+                transform: scale(1.03);
+            }
+            #home {
+                padding-top: 6rem;
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-card-stack {
+                height: 280px;
+                max-width: 320px;
+            }
+            .stats-bar {
+                gap: 1rem;
+                padding: 1.5rem 1rem;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .scroll-indicator {
+                display: none;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                padding: 5rem 2rem 2rem;
+                gap: 0.5rem;
+                box-shadow: var(--shadow-xl);
+                transition: right var(--transition);
+                z-index: 999;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links a {
+                font-size: 1rem;
+                padding: 0.7rem 1rem;
+                display: block;
+                border-radius: 8px;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .section {
+                padding: 3rem 1rem;
+            }
+            #service,
+            #pricing,
+            #contact {
+                padding: 2.5rem 1.2rem;
+                margin: 1rem auto;
+            }
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            .hero-card-stack {
+                height: 240px;
+                max-width: 280px;
+            }
+            .hero-floating-card {
+                padding: 1rem;
+            }
+            .hero-floating-card h4 {
+                font-size: 0.8rem;
+            }
+            .hero-floating-card p {
+                font-size: 0.7rem;
+            }
+            .services-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .scholar-recruit {
+                padding: 1.5rem;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .btn {
+                padding: 0.6rem 1.3rem;
+                font-size: 0.85rem;
+            }
+            .stats-bar {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .hero-card-stack {
+                height: 200px;
+                max-width: 240px;
+            }
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+        }
+
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 998;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+        }
+        .nav-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        img {
+            transition: opacity 0.5s ease, transform 0.3s ease;
+        }
+        img.loaded {
+            opacity: 1;
+        }
+        img:not(.loaded) {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="bg-shape shape1"></div>
+        <div class="bg-shape shape2"></div>
+        <div class="bg-shape shape3"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+                EduShare
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#service">Services</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact" class="cta-nav">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- ==================== HOME SECTION ==================== -->
+    <section class="section" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span> Campus Startup · Founded 2025
+            </div>
+            <h1 class="hero-title">
+                Stop Wasting<br><span>Textbooks & Notes</span><br>Every Semester
+            </h1>
+            <p class="hero-desc">
+                EduShare is a <strong>campus-native sharing platform</strong> that lets students rent textbooks,
+                access premium study notes, recycle used books, and order custom review materials — all at a fraction of the cost.
+            </p>
+            <div class="hero-buttons">
+                <a href="#service" class="btn btn-primary">
+                    <i class="fa-solid fa-circle-play"></i> Explore Services
+                </a>
+                <a href="#story" class="btn btn-outline">
+                    <i class="fa-solid fa-user-graduate"></i> Our Story
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card-stack">
+                <div class="hero-floating-card">
+                    <div class="card-icon-row">
+                        <div class="card-icon-circle blue"><i class="fa-solid fa-book"></i></div>
+                        <h4>Textbook Rental</h4>
+                    </div>
+                    <p>Rent for a semester, pay only 15% of retail price</p>
+                </div>
+                <div class="hero-floating-card">
+                    <div class="card-icon-row">
+                        <div class="card-icon-circle green"><i class="fa-solid fa-file-lines"></i></div>
+                        <h4>Notes Database</h4>
+                    </div>
+                    <p>Access past exams, mind maps & top-student notes</p>
+                </div>
+                <div class="hero-floating-card">
+                    <div class="card-icon-row">
+                        <div class="card-icon-circle amber"><i class="fa-solid fa-recycle"></i></div>
+                        <h4>Book Recycling</h4>
+                    </div>
+                    <p>We pick up, appraise & resell — eco-friendly cycle</p>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Discover more</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar animate-on-scroll">
+        <div class="stat-item">
+            <div class="stat-number" data-target="1200">0</div>
+            <div class="stat-label">Active Student Users</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="3500">0</div>
+            <div class="stat-label">Textbooks Circulated</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="800">0</div>
+            <div class="stat-label">Study Resources Shared</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="5">0</div>
+            <div class="stat-label">Partner Campuses</div>
+        </div>
+    </div>
+
+    <!-- ==================== SERVICE SECTION ==================== -->
+    <section class="section" id="service">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title">Four Core Services</h2>
+        <p class="section-subtitle">A complete ecosystem for campus learning resources — rent, access, recycle, and customize.</p>
+        <div class="services-grid">
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon blue"><i class="fa-solid fa-book-open-reader"></i></div>
+                <h3>📚 Textbook Rental</h3>
+                <p>Rent required course textbooks by semester at just <strong>15% of the retail price</strong>. Low deposit, easy return, and on-campus pickup or delivery. No more buying expensive books you'll only use for 4 months.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon green"><i class="fa-solid fa-folder-tree"></i></div>
+                <h3>📖 Digital Study Library</h3>
+                <p>Access a curated database of <strong>past exam papers, top-student notes, and mind maps</strong>. Organized by discipline (Business, Engineering, Liberal Arts, etc.). Monthly membership unlocks unlimited downloads.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon amber"><i class="fa-solid fa-truck-fast"></i></div>
+                <h3>♻️ Book Recycling</h3>
+                <p>Graduating? We'll pick up your used textbooks from your dorm, appraise them on the spot, and pay you cash. Books get refurbished and re-enter our rental pool — <strong>eco-friendly and wallet-friendly</strong>.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon purple"><i class="fa-solid fa-pen-to-square"></i></div>
+                <h3>✏️ Custom Study Materials</h3>
+                <p>Need a tailored review guide for your class? We create <strong>custom exam summaries and key-point outlines</strong> for individuals, study groups, or entire classes. One-on-one service at an affordable rate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STORY SECTION ==================== -->
+    <section class="section" id="story">
+        <span class="section-label">Behind EduShare</span>
+        <h2 class="section-title">Our Story</h2>
+        <p class="section-subtitle">Every great idea starts with a real frustration. Here's mine.</p>
+        <div class="story-wrapper">
+            <div class="story-text animate-on-scroll-left">
+                <div class="quote-mark">"</div>
+                <p>
+                    Hi, I'm <strong>Theo</strong>, a freshman majoring in <strong>Finance at Northeast Normal University</strong>.
+                    During my first semester, I spent nearly <strong>¥600 on brand-new textbooks</strong> — only to realize
+                    that most of them sat on my shelf after finals, never to be opened again. Meanwhile, my classmates
+                    were scrambling to find last-semester exam papers for review, digging through chaotic group chats
+                    and outdated forums.
+                </p>
+                <p>
+                    That's when it hit me: <strong>why isn't there a centralized, campus-based service</strong> that handles
+                    textbook rental, study material sharing, and book recycling all in one place? The resources are
+                    already here — sitting in dorms, buried in folders — they just need to be connected.
+                </p>
+                <div class="highlight-box">
+                    <i class="fa-solid fa-lightbulb" style="color:#f59e0b; margin-right:6px;"></i>
+                    EduShare was born from this exact pain point. We're not a faceless marketplace — we're a student-run
+                    service built <strong>for students, by students</strong>, right here at NENU.
+                </div>
+                <p>
+                    Our dual model of <strong>rental + digital sharing</strong> is designed to maximize the lifecycle of every
+                    textbook and every page of notes, saving you money and reducing waste. We're not just selling things —
+                    we're building a <strong>learning resource community</strong>.
+                </p>
+                <span class="story-tag">
+                    <i class="fa-solid fa-user"></i> Theo · Founder & Finance Freshman, NENU
+                </span>
+            </div>
+            <div class="story-image-area animate-on-scroll-right">
+                <img
+                src="https://images.unsplash.com/photo-1523050854058-8df90110a6e5?w=400&h=300&fit=crop&auto=format"
+                alt="Students studying in library"
+                class="story-img"
+                loading="lazy"
+                onload="this.classList.add('loaded')"
+                onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&h=300&fit=crop&auto=format';this.classList.add('loaded')"
+                >
+                <img
+                src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=300&fit=crop&auto=format"
+                alt="Stack of textbooks"
+                class="story-img"
+                loading="lazy"
+                onload="this.classList.add('loaded')"
+                onerror="this.src='https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop&auto=format';this.classList.add('loaded')"
+                >
+                <img
+                src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&h=350&fit=crop&auto=format"
+                alt="Library bookshelf"
+                class="story-img wide"
+                loading="lazy"
+                onload="this.classList.add('loaded')"
+                onerror="this.src='https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&h=350&fit=crop&auto=format';this.classList.add('loaded')"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRICING SECTION ==================== -->
+    <section class="section" id="pricing">
+        <span class="section-label">Transparent Pricing</span>
+        <h2 class="section-title">Simple, Affordable Rates</h2>
+        <p class="section-subtitle">No hidden fees. Every service designed with a student budget in mind.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card animate-on-scroll">
+                <div class="pricing-icon">📚</div>
+                <h3>Textbook Rental</h3>
+                <div class="pricing-amount">15% <small>of retail</small></div>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i> Per semester rental</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Full deposit refund on return</li>
+                    <li><i class="fa-solid fa-circle-check"></i> On-campus pickup available</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Minor wear accepted</li>
+                </ul>
+            </div>
+            <div class="pricing-card featured animate-on-scroll">
+                <span class="popular-badge">⭐ Most Popular</span>
+                <div class="pricing-icon">💎</div>
+                <h3>Digital Membership</h3>
+                <div class="pricing-amount">¥9.9 <small>/ month</small></div>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i> Unlimited file downloads</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Past exams & notes access</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Quarterly plan: ¥25 (save 16%)</li>
+                    <li><i class="fa-solid fa-circle-check"></i> New content added weekly</li>
+                </ul>
+            </div>
+            <div class="pricing-card animate-on-scroll">
+                <div class="pricing-icon">♻️</div>
+                <h3>Book Recycling</h3>
+                <div class="pricing-amount">Free <small>pickup*</small></div>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i> 3+ books = free doorstep pickup</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Online appraisal system</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Cash on the spot</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Eco-friendly processing</li>
+                </ul>
+            </div>
+            <div class="pricing-card animate-on-scroll">
+                <div class="pricing-icon">✏️</div>
+                <h3>Custom Materials</h3>
+                <div class="pricing-amount">¥30 <small>/ subject</small></div>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i> Single-subject exam summary</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Class bundle discounts available</li>
+                    <li><i class="fa-solid fa-circle-check"></i> 48-hour delivery</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Personalized to your syllabus</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION ==================== -->
+    <section class="section" id="faq">
+        <span class="section-label">Quick Answers</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know about using EduShare on campus.</p>
+        <div class="faq-container">
+            <div class="faq-item animate-on-scroll">
+                <div class="faq-question">
+                    <span>📖 What if a rented textbook gets damaged during the semester?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We understand normal wear and tear happens! Minor highlighting, bent corners, or light coffee stains are fine. Significant damage (missing pages, water damage beyond readability) may incur a partial deduction from your deposit, assessed fairly case-by-case.</p>
+                </div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+                <div class="faq-question">
+                    <span>🔒 Can I share my digital membership with friends or forward files?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Your membership is personal and non-transferable. Sharing downloaded files publicly or redistributing them outside your immediate study group violates our terms. We keep prices low precisely so everyone can afford their own membership!</p>
+                </div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+                <div class="faq-question">
+                    <span>🚫 Which books are NOT accepted for recycling?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We don't accept books that are: excessively moldy or water-damaged, missing more than 20% of pages, outdated editions no longer used in current courses, or photocopied/ pirated copies. All other textbooks in fair condition are welcome!</p>
+                </div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+                <div class="faq-question">
+                    <span>⏱️ How fast can I get a custom study guide after ordering?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Most single-subject orders are delivered within <strong>48 hours</strong>. During peak exam season (weeks 14-16), it may take up to 72 hours. Class-wide bundle orders should allow 5-7 days for comprehensive coverage.</p>
+                </div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+                <div class="faq-question">
+                    <span>📍 Which campuses do you currently serve?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We currently operate on <strong>5 partner campuses</strong> in the university city area, with our main hub at <strong>Northeast Normal University</strong>. Self-pickup is available at our library kiosk on the 1st floor. Delivery covers all dormitories within a 3km radius. We're expanding — suggest your campus via our contact form!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="section" id="contact">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Contact & Join Us</h2>
+        <p class="section-subtitle">Questions? Want to contribute your notes? Graduating with books to sell? Reach out.</p>
+        <div class="contact-grid">
+            <div class="contact-info animate-on-scroll-left">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <strong>Email Us</strong>
+                        <p style="color:var(--text-light);font-size:0.9rem;">hello@edushare-campus.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <strong>On-Campus Pickup Point</strong>
+                        <p style="color:var(--text-light);font-size:0.9rem;">Northeast Normal University Library, 1st Floor · Mon-Fri 12:00-18:00</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <strong>Online Support Hours</strong>
+                        <p style="color:var(--text-light);font-size:0.9rem;">Daily 9:00 - 22:00 (GMT+8)</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form animate-on-scroll-right" id="contactForm">
+                <input type="text" placeholder="Your Full Name" required>
+                <input type="email" placeholder="Your Email Address" required>
+                <select required>
+                    <option value="" disabled selected>— Select Inquiry Type —</option>
+                    <option value="rental">Textbook Rental Inquiry</option>
+                    <option value="membership">Digital Membership</option>
+                    <option value="recycling">Bulk Book Recycling</option>
+                    <option value="custom">Custom Study Materials</option>
+                    <option value="scholar">Scholar Upload Program</option>
+                    <option value="other">Other</option>
+                </select>
+                <textarea placeholder="Tell us more about your needs..."></textarea>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+        <div class="scholar-recruit animate-on-scroll">
+            <div class="scholar-icon">🏆</div>
+            <div>
+                <h3>Scholar Upload Program — Earn While You Share</h3>
+                <p>Got great notes? High GPA? Upload your study materials and earn a <strong>revenue share</strong> every time someone downloads them. Top contributors get featured on our homepage and earn bonus rewards each semester. Join 200+ student scholars already contributing!</p>
+                <a href="#contact" class="btn btn-primary" style="margin-top:0.8rem;font-size:0.85rem;">
+                    <i class="fa-solid fa-upload"></i> Apply as a Scholar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>&copy; 2025 EduShare · A Campus Startup Project · Built with ❤️ for Students at NENU</p>
+        <p style="margin-top:0.3rem;font-size:0.8rem;">All images from Unsplash (free license) · Original content · No third-party copying</p>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.getElementById('navLinks');
+        const hamburger = document.getElementById('hamburger');
+        const navOverlay = document.getElementById('navOverlay');
+        const backToTop = document.getElementById('backToTop');
+        const allNavAnchors = navLinks.querySelectorAll('a');
+        const faqItems = document.querySelectorAll('.faq-item');
+        const contactForm = document.getElementById('contactForm');
+        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+        const animatedElements = document.querySelectorAll('.animate-on-scroll, .animate-on-scroll-left, .animate-on-scroll-right');
+
+        function toggleMenu() {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+        allNavAnchors.forEach(anchor => {
+            anchor.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) toggleMenu();
+            });
+        });
+
+        function updateNavbar() {
+            const scrollY = window.scrollY;
+            navbar.classList.toggle('scrolled', scrollY > 50);
+            backToTop.classList.toggle('visible', scrollY > 600);
+
+            const sections = document.querySelectorAll('section[id]');
+            let currentSection = '';
+            sections.forEach(section => {
+                if (scrollY >= section.offsetTop - 120) currentSection = section.getAttribute('id');
+            });
+            allNavAnchors.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + currentSection) a.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', updateNavbar, { passive: true });
+        updateNavbar();
+
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                faqItems.forEach(f => f.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = contactForm.querySelector('button[type="submit"]');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message Sent!';
+                btn.style.background = '#10b981';
+                btn.style.boxShadow = '0 4px 16px rgba(16,185,129,0.4)';
+                contactForm.reset();
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = '';
+                    btn.style.boxShadow = '';
+                    btn.disabled = false;
+                }, 2500);
+            }, 1200);
+        });
+
+        let statsAnimated = false;
+        function animateStats() {
+            if (statsAnimated) return;
+            const statsBar = document.querySelector('.stats-bar');
+            if (!statsBar) return;
+            const rect = statsBar.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 80 && rect.bottom > 0) {
+                statsAnimated = true;
+                statNumbers.forEach(el => {
+                    const target = parseInt(el.getAttribute('data-target'));
+                    const duration = 2000;
+                    const startTime = performance.now();
+                    function update(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(target * eased);
+                        el.textContent = current.toLocaleString() + (target >= 100 ? '+' : '');
+                        if (progress < 1) requestAnimationFrame(update);
+                        else el.textContent = target.toLocaleString() + (target >= 100 ? '+' : '');
+                    }
+                    requestAnimationFrame(update);
+                });
+            }
+        }
+
+        const observerOptions = { root: null, rootMargin: '0px 0px -60px 0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+            animateStats();
+        }, observerOptions);
+        animatedElements.forEach(el => observer.observe(el));
+
+        const statsBarEl = document.querySelector('.stats-bar');
+        if (statsBarEl) {
+            new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) animateStats(); });
+            }, { threshold: 0.3 }).observe(statsBarEl);
+        }
+
+        window.addEventListener('scroll', animateStats, { passive: true });
+        setTimeout(() => {
+            animateStats();
+            animatedElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('visible');
+            });
+        }, 300);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    e.preventDefault();
+                    const navHeight = navbar.offsetHeight + 20;
+                    window.scrollTo({ top: targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight,
+                        behavior: 'smooth' });
+                }
+            });
+        });
+
+        document.querySelectorAll('img').forEach(img => {
+            if (img.complete && img.naturalWidth > 0) img.classList.add('loaded');
+            img.addEventListener('error', function() {
+                this.style.minHeight = '180px';
+                this.style.background = 'linear-gradient(135deg, #dbeafe, #e0f2fe)';
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) toggleMenu();
+        });
+    </script>
+</body>
+</html>
